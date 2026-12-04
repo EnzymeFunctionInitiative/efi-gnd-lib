@@ -14,5 +14,7 @@
             "email": "noberg@illinois.edu"
         }
     ],
-    "require": {}
+    "require": {
+        "psr/log": "^2.0 || ^3.0"
+    }
 }

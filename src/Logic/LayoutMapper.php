@@ -2,6 +2,7 @@
 
 namespace Efi\Gnd\Logic;
 
+use Efi\Gnd\Debug\InstrumentedPdo;
 use Efi\Gnd\Util\GndConstants;
 
 class LayoutMapper
@@ -15,7 +16,7 @@ class LayoutMapper
     private int $maxQueryWidth = -1;
 
     public function __construct(
-        private readonly \PDO $pdo,
+        private readonly \PDO|InstrumentedPdo $pdo,
         private float $scaleFactor,
     )
     {

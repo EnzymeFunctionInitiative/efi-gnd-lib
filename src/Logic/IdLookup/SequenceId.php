@@ -2,13 +2,14 @@
 
 namespace Efi\Gnd\Logic\IdLookup;
 
+use Efi\Gnd\Debug\InstrumentedPdo;
 use Efi\Gnd\Enum\SequenceVersion;
 use Efi\Gnd\Logic\IdLookup;
 
 class SequenceId extends IdLookup
 {
     public function __construct(
-        \PDO $pdo,
+        \PDO|InstrumentedPdo $pdo,
         private readonly SequenceVersion $seqVersion,
     )
     {
