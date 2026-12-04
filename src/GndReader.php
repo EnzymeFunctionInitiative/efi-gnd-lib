@@ -2,48 +2,27 @@
 
 namespace Efi\Gnd;
 
-use Efi\Gnd\Debug\InstrumentedPdo;
 use Efi\Gnd\Dto\GndMetadata;
 use Efi\Gnd\Dto\GndQueryParams;
 use Efi\Gnd\Enum\SequenceVersion;
 use Efi\Gnd\Logic\LayoutMapper;
 use Efi\Gnd\Logic\SequenceAttributeParser;
 use Efi\Gnd\Interface\GndReaderInterface;
-use Psr\Log\LoggerInterface;
-use Psr\Log\NullLogger;
 use \PDO;
 use \PDOException;
 
 class GndReader implements GndReaderInterface
 {
-    private readonly PDO|InstrumentedPdo $pdo;
-
-    private readonly LoggerInterface $logger;
-
-    private readonly ?\Closure $onQueryRow;
-
     private ?SequenceVersion $sequenceVersion = null;
 
     private ?GndMetadata $metadata = null;
 
     private ?LayoutMapper $layoutMapper = null;
 
-    /**
-     * @param callable(string, array, float): void|null $onQuery Optional callback invoked on each SQL query (sql, params, durationMs)
-     * @param callable(int, array): void|null $onQueryRow Optional verbose callback invoked for each fetched query row (index, queryRow)
-     */
     public function __construct(
-        PDO $pdo,
-        ?LoggerInterface $logger = null,
-        ?callable $onQuery = null,
-        ?callable $onQueryRow = null,
+        private readonly PDO $pdo,
     )
     {
-        $this->logger = $logger ?? new NullLogger();
-        $this->onQueryRow = $onQueryRow !== null ? $onQueryRow(...) : null;
-        $this->pdo = ($logger !== null || $onQuery !== null)
-            ? new InstrumentedPdo($pdo, $this->logger, $onQuery)
-            : $pdo;
     }
 
     public function getSequenceVersion(): SequenceVersion
@@ -149,10 +128,6 @@ class GndReader implements GndReaderInterface
                 continue;
             }
 
-            if ($this->onQueryRow !== null) {
-                ($this->onQueryRow)($index, $queryRow);
-            }
-
             $queryData = $attrParser->parseAttributes($queryRow, true);
 
             $neighborRows = $this->getNeighborRows($queryRow['sort_key'], $queryRow['num'], $params->window);
@@ -241,7 +216,7 @@ class GndReader implements GndReaderInterface
         return SequenceVersion::UniProt;
     }
 
-    private function getPdo(): PDO|InstrumentedPdo
+    private function getPdo(): PDO
     {
         return $this->pdo;
     }
