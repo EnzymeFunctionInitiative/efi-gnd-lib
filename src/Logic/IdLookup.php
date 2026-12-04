@@ -2,12 +2,10 @@
 
 namespace Efi\Gnd\Logic;
 
-use Efi\Gnd\Debug\InstrumentedPdo;
-
 abstract class IdLookup
 {
     public function __construct(
-        private readonly \PDO|InstrumentedPdo $pdo,
+        private readonly \PDO $pdo,
     )
     {
     }

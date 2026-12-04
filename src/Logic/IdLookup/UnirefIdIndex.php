@@ -2,14 +2,13 @@
 
 namespace Efi\Gnd\Logic\IdLookup;
 
-use Efi\Gnd\Debug\InstrumentedPdo;
 use Efi\Gnd\Enum\SequenceVersion;
 use Efi\Gnd\Logic\IdLookup;
 
 class UnirefIdIndex extends IdLookup
 {
     public function __construct(
-        \PDO|InstrumentedPdo $pdo,
+        \PDO $pdo,
         private readonly SequenceVersion $seqVersion,
     )
     {

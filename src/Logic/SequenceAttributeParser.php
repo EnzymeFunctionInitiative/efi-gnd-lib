@@ -69,7 +69,7 @@ class SequenceAttributeParser
 
         $attr['pid'] = -1;
 
-        if (array_key_exists('evalue', $row) && $row['evalue'] !== NULL)
+        if (array_key_exists('evalue', $row) && $row['evalue'] !== NULL && $row['evalue'] !== '')
             $attr['evalue'] = $row['evalue'];
         else if (array_key_exists('cluster_num', $row))
             $attr['cluster_num'] = $row['cluster_num'];
